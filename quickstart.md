@@ -29,7 +29,7 @@ public interface Constants {
 ```
 donde se deben especificar los distintos parámetros para poder ejecutar los tests unitarios.
 
-El requerimiento de firma de certificado (CSR - certificate signing request) se puede generar usando, por ejemplo, [OpenSSL](https://www.openssl.org/) - AFIP provee hay una [explicación de como hacerlo](http://www.afip.gov.ar/ws/WSAA/cert-req-howto.txt), pero una de las ventajas de usar esta biblioteca es que la generación puede hacerse desde código Java (y por lo tanto incluirse dentro de la misma aplicación. Por ejemplo, se podría escribir una clase como la siquiente (en las pruebas unitarias del proyecto `ar.com.system.afip.jre`):
+El requerimiento de firma de certificado (CSR - certificate signing request) se puede generar usando, por ejemplo, [OpenSSL](https://www.openssl.org/) - AFIP provee hay una [explicación de como hacerlo](http://www.afip.gov.ar/ws/WSAA/cert-req-howto.txt), pero una de las ventajas de usar esta biblioteca es que la generación puede hacerse desde código Java (y por lo tanto incluirse dentro de la misma aplicación). Por ejemplo, se podría escribir una clase como la siquiente (en las pruebas unitarias del proyecto `ar.com.system.afip.jre`):
 
 ```
 import ar.com.system.afip.wsaa.business.api.Service;
