@@ -4,6 +4,29 @@
  * `SetupDao`: DAO que permite leer la configuración (clase `Setup`). Se proveen 2 implementaciones, para los ambientes de homologación y de producción. Vale notar que se asume que sólo un servicio de facturación se utilizará a la vez (WSFE o MTCXA), por lo que la clase `Setup` sólo provee una dirección de WSDL de servicio de facturación.
  * `CredentialsDao`: Permite leer y guardar las credenciales (clase `Credentials`). De esta forma, mientras las credenciales sean válidas, no será necesario realizar un nuevo login contra AFIP.
 
+### Datos de la compañía
+Como se dijo antes, la clase `CompanyInfo` contiene los datos de la empresa. A continuación se detallan los mismos:
+
+Datos de uso interno:
+ * `id`: Un ID interno, utilizado por el mecanismo de persistencia utilizado. Por ejemplo, un entero incremental.
+ * `active`: Bandera que indica si la compañía es la activa. Sirve para poder tener datos de más de una empresa en la misma aplicación. Sólo debe haber una empresa activa a la vez.
+
+Datos requeridos por AFIP:
+ * `name`: El nombre de la empresa.
+ * `unit`: La unidad (área).
+ * `cuit`: El CUIT.
+ * `publicKey`: La clave pública utilizada para validar las firmas digitales.
+ * `privateKey`: La clave privada utilizada para firmar digitalmente.
+ * `certificate`: El certificado provisto por AFIP.
+ * `alias`: El alias que se configuró en AFIP (en el DN).
+
+Datos opcionales (no usados por AFIP):
+ * `grossIncome`: El número de ingresos brutos.
+ * `activityStartDate`: La fecha de inicio de actividades.
+ * `taxCategory`: La condición frente al IVA.
+ * `address`: La dirección.
+ * `location`: La ciudad, pueblo, etc. donde se encuentra la empresa.
+
 ## Capa de servicios
  * `LoginCMS`: Realiza un login contra AFIP. Este servicio envía y recibe un `String`, siguiendo los formatos especificados para [Generación del documento del TRA (LoginTicketRequest.xml)](http://www.afip.gov.ar/ws/WSAA/Especificacion_Tecnica_WSAA_1.2.0.pdf).
 
